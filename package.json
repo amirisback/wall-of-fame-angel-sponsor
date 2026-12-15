@@ -6,7 +6,9 @@
   "scripts": {
     "dev": "node server.js",
     "start": "node server.js",
-    "lint": "node --check server.js && node --check js/config.js && node --check js/i18n.js && node --check js/seo.js && node --check js/render.js && node --check js/app.js",
+    "sync:readme": "node sync-readme.js",
+    "sync:sponsors": "node sync-github-sponsors.js",
+    "lint": "node --check server.js && node --check sync-readme.js && node --check sync-github-sponsors.js && node --check js/config.js && node --check js/i18n.js && node --check js/seo.js && node --check js/render.js && node --check js/app.js",
     "validate": "node -e \"['data/content.json','data/id.json','data/en.json'].forEach(f => JSON.parse(require('fs').readFileSync(f,'utf8'))); console.log('All JSON files valid.');\""
   },
   "engines": {

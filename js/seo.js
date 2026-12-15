@@ -9,15 +9,37 @@ function upsertMetaTag(attrName, attrValue, content) {
   meta.setAttribute('content', content);
 }
 
+function upsertCanonicalLink(href) {
+  if (!href) return;
+  let link = document.querySelector('link[rel="canonical"]');
+  if (!link) {
+    link = document.createElement('link');
+    link.setAttribute('rel', 'canonical');
+    document.head.appendChild(link);
+  }
+  link.setAttribute('href', href);
+}
+
 export function updateSeo(data, locale) {
   document.documentElement.lang = locale;
   document.title = data.site.title;
 
   const description = data.seo?.description || data.site.title;
+  const pageUrl = `${window.location.origin}${window.location.pathname}`;
+  const ogImage = data.seo?.image || new URL('assets/images/banner-bg.jpg', window.location.href).href;
+
+  upsertCanonicalLink(pageUrl);
   upsertMetaTag('name', 'description', description);
   upsertMetaTag('property', 'og:title', data.site.title);
   upsertMetaTag('property', 'og:description', description);
   upsertMetaTag('property', 'og:type', 'website');
+  upsertMetaTag('property', 'og:url', pageUrl);
+  upsertMetaTag('property', 'og:image', ogImage);
+
+  upsertMetaTag('name', 'twitter:card', 'summary_large_image');
+  upsertMetaTag('name', 'twitter:title', data.site.title);
+  upsertMetaTag('name', 'twitter:description', description);
+  upsertMetaTag('name', 'twitter:image', ogImage);
 
   const scriptId = 'structured-data';
   let script = document.getElementById(scriptId);
@@ -33,6 +55,7 @@ export function updateSeo(data, locale) {
     '@type': 'CollectionPage',
     name: data.site.title,
     description,
+    url: pageUrl,
     inLanguage: locale,
     mainEntity: {
       '@type': 'ItemList',

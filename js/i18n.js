@@ -96,5 +96,6 @@ export function mergeLocalizedContent(content, dict, locale) {
     },
     seo: dict.seo || {},
     language: dict.language || { label: 'Language', id: 'ID', en: 'EN' },
+    ui: dict.ui || {},
   };
 }

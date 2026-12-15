@@ -621,9 +621,92 @@
 
     @keyframes spin { to { transform: rotate(360deg); } }
 
+    /* ── Mode Tabs & Sponsor Extra Controls ───────────── */
+    .cms-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .cms-tab-btn {
+      border: 1px solid var(--border);
+      background: var(--bg-secondary);
+      color: var(--text-secondary);
+      padding: 9px 16px;
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .cms-tab-btn:hover {
+      border-color: var(--accent);
+      color: var(--text-primary);
+    }
+
+    .cms-tab-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .sponsor-info-row-3 {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .sponsor-info select {
+      width: 100%;
+      padding: 8px 12px;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 13px;
+      outline: none;
+    }
+
+    .sponsor-card-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .sponsor-move-btn {
+      width: 30px;
+      height: 26px;
+      border: 1px solid var(--border);
+      background: var(--bg-secondary);
+      color: var(--text-secondary);
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 12px;
+    }
+
+    .sponsor-move-btn:hover:not(:disabled) {
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .sponsor-move-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
     /* ── Responsive ──────────────────────────────────── */
     @media (max-width: 768px) {
-      .form-row, .sponsor-info-row {
+      .form-row, .sponsor-info-row, .sponsor-info-row-3 {
         grid-template-columns: 1fr;
       }
       .cms-header-inner {
@@ -660,10 +743,19 @@
     <div class="preview-bar">
       <div class="preview-bar-info">
         <div class="dot"></div>
-        <span>Editing <strong>data/content.json</strong> — auto-save langsung ke file</span>
+        <span id="active-file-label">Editing <strong>data/content.json</strong> — auto-save &amp; sync README.md</span>
       </div>
       <a href="index.html" target="_blank" class="btn btn-outline" style="padding: 6px 14px; font-size: 12px;">↗ Open Website</a>
     </div>
+
+    <!-- ── File Switcher Tabs ────────────────────────── -->
+    <div class="cms-tabs" role="tablist" aria-label="Target JSON file">
+      <button type="button" class="cms-tab-btn active" data-target="content" onclick="switchTarget('content')">📦 content.json (Main &amp; Sponsors)</button>
+      <button type="button" class="cms-tab-btn" data-target="id" onclick="switchTarget('id')">🇮🇩 id.json (Indonesian)</button>
+      <button type="button" class="cms-tab-btn" data-target="en" onclick="switchTarget('en')">🇺🇸 en.json (English)</button>
+    </div>
+
+    <div id="content-editor-pane">
 
     <!-- ── Site Section ──────────────────────────────── -->
     <div class="cms-section" id="section-site">
@@ -782,6 +874,67 @@
       </div>
     </div>
 
+    </div><!-- /#content-editor-pane -->
+
+    <!-- ── i18n Editor Pane ──────────────────────────── -->
+    <div id="i18n-editor-pane" class="hidden">
+      <div class="cms-section">
+        <div class="cms-section-header" onclick="this.parentElement.classList.toggle('collapsed')">
+          <div class="cms-section-title">
+            <div class="icon" style="background: rgba(0,210,160,0.15); color: var(--success);">🌍</div>
+            <h2 id="i18n-heading">Localized Text</h2>
+          </div>
+          <div class="cms-section-toggle">▾</div>
+        </div>
+        <div class="cms-section-body">
+          <div class="form-row" style="margin-bottom: 16px;">
+            <div class="form-group">
+              <label class="form-label">Site Title</label>
+              <input type="text" class="form-input" id="i18n-site-title">
+            </div>
+            <div class="form-group">
+              <label class="form-label">SEO Description</label>
+              <input type="text" class="form-input" id="i18n-seo-description">
+            </div>
+          </div>
+          <div class="form-row" style="margin-bottom: 16px;">
+            <div class="form-group">
+              <label class="form-label">Banner Subtitle</label>
+              <input type="text" class="form-input" id="i18n-banner-subtitle">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Banner Title (HTML)</label>
+              <input type="text" class="form-input" id="i18n-banner-title">
+            </div>
+          </div>
+          <div class="form-row" style="margin-bottom: 16px;">
+            <div class="form-group">
+              <label class="form-label">Banner Button Text</label>
+              <input type="text" class="form-input" id="i18n-banner-buttonText">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Sponsors Section Title (HTML)</label>
+              <input type="text" class="form-input" id="i18n-sponsors-sectionTitle">
+            </div>
+          </div>
+          <div class="form-row" style="margin-bottom: 16px;">
+            <div class="form-group">
+              <label class="form-label">Sponsors CTA Button Text</label>
+              <input type="text" class="form-input" id="i18n-sponsors-ctaButtonText">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Footer Copyright (HTML)</label>
+              <input type="text" class="form-input" id="i18n-footer-copyright">
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">UI Labels JSON (search, filters, modal, error)</label>
+            <textarea class="form-input" id="i18n-ui-json" rows="10" style="font-family: monospace; font-size: 12px;"></textarea>
+          </div>
+        </div>
+      </div>
+    </div>
+
   </div>
 
   <!-- ── JSON Preview Modal ──────────────────────────── -->
@@ -810,6 +963,8 @@
   <script>
     /* ── State ──────────────────────────────────────────── */
     let contentData = null;
+    let i18nData = { id: null, en: null };
+    let activeTarget = 'content';
     let dragSrcIndex = null;
 
     /* ── Init ──────────────────────────────────────────── */
@@ -822,7 +977,6 @@
         populateFields();
       } catch (e) {
         console.error('Could not load content.json', e);
-        // Init with defaults
         contentData = {
           site: { title: '', brandName: '' },
           banner: { subtitle: '', title: '', buttonText: '', buttonUrl: '' },
@@ -833,23 +987,88 @@
       }
     }
 
+    async function switchTarget(target) {
+      activeTarget = target;
+      document.querySelectorAll('.cms-tab-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.target === target);
+      });
+
+      const isContent = target === 'content';
+      document.getElementById('content-editor-pane').classList.toggle('hidden', !isContent);
+      document.getElementById('i18n-editor-pane').classList.toggle('hidden', isContent);
+      document.getElementById('btn-save').textContent = isContent ? '💾 Save content.json' : `💾 Save ${target}.json`;
+      document.getElementById('active-file-label').innerHTML = isContent
+        ? 'Editing <strong>data/content.json</strong> — auto-save &amp; sync README.md'
+        : `Editing <strong>data/${target}.json</strong> — localization dictionary`;
+
+      if (!isContent) {
+        if (!i18nData[target]) {
+          try {
+            const resp = await fetch(`data/${target}.json`);
+            if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+            i18nData[target] = await resp.json();
+          } catch (err) {
+            showToast(`✕ Failed to load data/${target}.json`, true);
+            i18nData[target] = { site: {}, banner: {}, sponsors: {}, footer: {}, seo: {}, language: { label: 'Language', id: 'ID', en: 'EN' }, ui: {} };
+          }
+        }
+        populateI18nFields(target, i18nData[target]);
+      }
+    }
+
+    function populateI18nFields(locale, dict) {
+      document.getElementById('i18n-heading').textContent = `Localized Text (${locale.toUpperCase()})`;
+      document.getElementById('i18n-site-title').value = dict.site?.title || '';
+      document.getElementById('i18n-seo-description').value = dict.seo?.description || '';
+      document.getElementById('i18n-banner-subtitle').value = dict.banner?.subtitle || '';
+      document.getElementById('i18n-banner-title').value = dict.banner?.title || '';
+      document.getElementById('i18n-banner-buttonText').value = dict.banner?.buttonText || '';
+      document.getElementById('i18n-sponsors-sectionTitle').value = dict.sponsors?.sectionTitle || '';
+      document.getElementById('i18n-sponsors-ctaButtonText').value = dict.sponsors?.ctaButtonText || '';
+      document.getElementById('i18n-footer-copyright').value = dict.footer?.copyright || '';
+      document.getElementById('i18n-ui-json').value = JSON.stringify(dict.ui || {}, null, 2);
+    }
+
+    function collectI18nData(locale) {
+      const existing = i18nData[locale] || {};
+      let uiParsed = existing.ui || {};
+      const rawUi = document.getElementById('i18n-ui-json').value.trim();
+      if (rawUi) {
+        uiParsed = JSON.parse(rawUi);
+      }
+      const next = {
+        site: { title: document.getElementById('i18n-site-title').value },
+        banner: {
+          subtitle: document.getElementById('i18n-banner-subtitle').value,
+          title: document.getElementById('i18n-banner-title').value,
+          buttonText: document.getElementById('i18n-banner-buttonText').value
+        },
+        sponsors: {
+          sectionTitle: document.getElementById('i18n-sponsors-sectionTitle').value,
+          ctaButtonText: document.getElementById('i18n-sponsors-ctaButtonText').value
+        },
+        footer: { copyright: document.getElementById('i18n-footer-copyright').value },
+        seo: { description: document.getElementById('i18n-seo-description').value },
+        language: existing.language || { label: 'Language', id: 'ID', en: 'EN' },
+        ui: uiParsed
+      };
+      i18nData[locale] = next;
+      return next;
+    }
+
     function populateFields() {
-      // Site
       document.getElementById('site-title').value = contentData.site.title || '';
       document.getElementById('site-brandName').value = contentData.site.brandName || '';
 
-      // Banner
       document.getElementById('banner-subtitle').value = contentData.banner.subtitle || '';
       document.getElementById('banner-title').value = contentData.banner.title || '';
       document.getElementById('banner-buttonText').value = contentData.banner.buttonText || '';
       document.getElementById('banner-buttonUrl').value = contentData.banner.buttonUrl || '';
 
-      // Sponsors meta
       document.getElementById('sponsors-sectionTitle').value = contentData.sponsors.sectionTitle || '';
       document.getElementById('sponsors-ctaButtonText').value = contentData.sponsors.ctaButtonText || '';
       document.getElementById('sponsors-ctaButtonUrl').value = contentData.sponsors.ctaButtonUrl || '';
 
-      // Footer
       document.getElementById('footer-copyright').value = contentData.footer.copyright || '';
 
       renderSponsorList();
@@ -860,12 +1079,23 @@
       const sponsors = [];
       const cards = document.querySelectorAll('.sponsor-card');
       cards.forEach(card => {
-        sponsors.push({
-          name: card.querySelector('[data-field="name"]').value,
-          username: card.querySelector('[data-field="username"]').value,
-          url: card.querySelector('[data-field="url"]').value,
-          avatar: card.querySelector('[data-field="avatar"]').value
-        });
+        const entry = {
+          name: card.querySelector('[data-field="name"]').value.trim(),
+          username: card.querySelector('[data-field="username"]').value.trim(),
+          url: card.querySelector('[data-field="url"]').value.trim(),
+          avatar: card.querySelector('[data-field="avatar"]').value.trim()
+        };
+        const tier = card.querySelector('[data-field="tier"]').value.trim();
+        const since = card.querySelector('[data-field="since"]').value.trim();
+        const message = card.querySelector('[data-field="message"]').value.trim();
+        const activeVal = card.querySelector('[data-field="active"]').value;
+
+        if (tier) entry.tier = tier;
+        if (since) entry.since = since;
+        if (message) entry.message = message;
+        if (activeVal === 'false') entry.active = false;
+
+        sponsors.push(entry);
       });
 
       return {
@@ -902,6 +1132,7 @@
         card.className = 'sponsor-card';
         card.draggable = true;
         card.dataset.index = i;
+        const isActive = s.active !== false;
         card.innerHTML = `
           <span class="sponsor-drag-handle" title="Drag to reorder">⠿</span>
           <span class="sponsor-index">${i + 1}</span>
@@ -915,11 +1146,23 @@
               <div><label>URL</label><input data-field="url" value="${escapeAttr(s.url)}" placeholder="https://github.com/..."></div>
               <div><label>Avatar URL</label><input data-field="avatar" value="${escapeAttr(s.avatar)}" placeholder="https://avatars.githubusercontent.com/..." oninput="updateAvatarPreview(this)"></div>
             </div>
+            <div class="sponsor-info-row-3">
+              <div><label>Tier (Optional)</label><input data-field="tier" value="${escapeAttr(s.tier)}" placeholder="e.g. Angel, Gold"></div>
+              <div><label>Since (Optional)</label><input data-field="since" value="${escapeAttr(s.since)}" placeholder="e.g. 2026-01"></div>
+              <div><label>Status</label><select data-field="active"><option value="true"${isActive ? ' selected' : ''}>Active</option><option value="false"${!isActive ? ' selected' : ''}>Alumni</option></select></div>
+            </div>
+            <div style="margin-top:8px">
+              <label>Message / Quote (Optional)</label>
+              <input data-field="message" value="${escapeAttr(s.message)}" placeholder="Optional sponsor message...">
+            </div>
           </div>
-          <button class="sponsor-remove" title="Remove sponsor" onclick="removeSponsor(${i})">✕</button>
+          <div class="sponsor-card-actions">
+            <button type="button" class="sponsor-move-btn" title="Move up" onclick="moveSponsor(${i}, -1)" ${i === 0 ? 'disabled' : ''}>↑</button>
+            <button type="button" class="sponsor-move-btn" title="Move down" onclick="moveSponsor(${i}, 1)" ${i === sponsors.length - 1 ? 'disabled' : ''}>↓</button>
+            <button type="button" class="sponsor-remove" title="Remove sponsor" onclick="removeSponsor(${i})">✕</button>
+          </div>
         `;
 
-        // Drag & drop events
         card.addEventListener('dragstart', onDragStart);
         card.addEventListener('dragover', onDragOver);
         card.addEventListener('dragleave', onDragLeave);
@@ -944,13 +1187,21 @@
     /* ── Sponsor CRUD ──────────────────────────────────── */
     function addSponsor(data) {
       const newSponsor = data || { name: '', username: '', url: '', avatar: '' };
-      // Sync current form state first
       contentData = collectData();
       contentData.sponsors.list.push(newSponsor);
       renderSponsorList();
-      // Scroll to bottom
       const lastCard = document.querySelector('.sponsor-card:last-child');
       if (lastCard) lastCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    function moveSponsor(index, delta) {
+      const targetIndex = index + delta;
+      contentData = collectData();
+      const list = contentData.sponsors.list;
+      if (targetIndex < 0 || targetIndex >= list.length) return;
+      const [moved] = list.splice(index, 1);
+      list.splice(targetIndex, 0, moved);
+      renderSponsorList();
     }
 
     function removeSponsor(index) {
@@ -999,14 +1250,23 @@
     async function fetchGitHubUser() {
       const input = document.getElementById('github-username');
       const btn = document.getElementById('btn-fetch');
-      const username = input.value.trim();
+      const username = input.value.trim().replace(/^@/, '');
       if (!username) return;
+
+      const current = collectData();
+      const alreadyExists = current.sponsors.list.some(
+        s => String(s.username || '').toLowerCase() === username.toLowerCase()
+      );
+      if (alreadyExists) {
+        showToast(`✕ ${username} is already in the list`, true);
+        return;
+      }
 
       btn.disabled = true;
       btn.innerHTML = '<span class="spinner"></span> Fetching...';
 
       try {
-        const resp = await fetch(`https://api.github.com/users/${username}`);
+        const resp = await fetch(`https://api.github.com/users/${encodeURIComponent(username)}`);
         if (!resp.ok) throw new Error('User not found');
         const user = await resp.json();
         addSponsor({
@@ -1032,12 +1292,19 @@
 
     /* ── JSON Output ──────────────────────────────────── */
     function getJSONString() {
-      return JSON.stringify(collectData(), null, 2);
+      if (activeTarget === 'content') {
+        return JSON.stringify(collectData(), null, 2);
+      }
+      return JSON.stringify(collectI18nData(activeTarget), null, 2);
     }
 
     function previewJSON() {
-      document.getElementById('json-preview').textContent = getJSONString();
-      document.getElementById('json-modal').classList.add('active');
+      try {
+        document.getElementById('json-preview').textContent = getJSONString();
+        document.getElementById('json-modal').classList.add('active');
+      } catch (err) {
+        showToast('✕ Invalid JSON: ' + err.message, true);
+      }
     }
 
     function closeModal() {
@@ -1056,14 +1323,20 @@
       btn.innerHTML = '<span class="spinner"></span> Saving...';
 
       try {
-        const resp = await fetch('/api/save', {
+        const isContent = activeTarget === 'content';
+        const endpoint = isContent ? '/api/save' : '/api/save-i18n';
+        const payload = isContent
+          ? getJSONString()
+          : JSON.stringify({ locale: activeTarget, data: collectI18nData(activeTarget) });
+
+        const resp = await fetch(endpoint, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: getJSONString()
+          body: payload
         });
         const result = await resp.json();
         if (result.ok) {
-          showToast('✓ Saved to data/content.json!');
+          showToast('✓ ' + (result.message || 'Saved!'));
         } else {
           throw new Error(result.message);
         }
@@ -1071,7 +1344,7 @@
         showToast('✕ Save failed: ' + err.message, true);
       } finally {
         btn.disabled = false;
-        btn.innerHTML = '💾 Save content.json';
+        btn.textContent = activeTarget === 'content' ? '💾 Save content.json' : `💾 Save ${activeTarget}.json`;
       }
     }
 

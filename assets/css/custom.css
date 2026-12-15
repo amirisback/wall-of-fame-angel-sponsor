@@ -32,3 +32,400 @@
   background-color: #ec6090;
   color: #fff;
 }
+
+/* ── Stats Bar ───────────────────────────────────────── */
+.sponsor-stats-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.stat-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background-color: #27292a;
+  border: 1px solid #353839;
+  border-radius: 16px;
+  padding: 8px 16px;
+}
+
+.stat-pill strong {
+  color: #ec6090;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.stat-pill span {
+  color: #b5b5b5;
+  font-size: 12px;
+}
+
+/* ── Search & Filter Toolbar ─────────────────────────── */
+.sponsor-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.sponsor-search-wrap {
+  position: relative;
+  flex: 1 1 260px;
+  max-width: 380px;
+}
+
+.sponsor-search-wrap i {
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #888;
+  font-size: 14px;
+  pointer-events: none;
+}
+
+.sponsor-search-input {
+  width: 100%;
+  background-color: #27292a;
+  border: 1px solid #383a3c;
+  border-radius: 23px;
+  color: #fff;
+  font-size: 14px;
+  padding: 10px 16px 10px 42px;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.sponsor-search-input:focus {
+  border-color: #ec6090;
+}
+
+.sponsor-search-input::placeholder {
+  color: #888;
+}
+
+.sponsor-filter-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.filter-pill {
+  border: 1px solid #383a3c;
+  background-color: #27292a;
+  color: #ccc;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 7px 14px;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.filter-pill:hover {
+  border-color: #ec6090;
+  color: #fff;
+}
+
+.filter-pill.active {
+  background-color: #ec6090;
+  border-color: #ec6090;
+  color: #fff;
+}
+
+/* ── Sponsor Cards ───────────────────────────────────── */
+.sponsor-card-item {
+  height: calc(100% - 30px);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.sponsor-card-item:hover {
+  transform: translateY(-3px);
+}
+
+.sponsor-card-trigger {
+  all: unset;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+  text-align: left;
+}
+
+.sponsor-card-trigger:focus-visible {
+  outline: 2px solid #ec6090;
+  outline-offset: 4px;
+  border-radius: 16px;
+}
+
+.sponsor-card-trigger img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+}
+
+.sponsor-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.tier-badge,
+.status-badge {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 12px;
+  line-height: 1.4;
+}
+
+.tier-badge {
+  background-color: rgba(236, 96, 144, 0.16);
+  color: #ec6090;
+  border: 1px solid rgba(236, 96, 144, 0.4);
+}
+
+.status-badge.is-active {
+  background-color: rgba(0, 210, 160, 0.14);
+  color: #00d2a0;
+  border: 1px solid rgba(0, 210, 160, 0.35);
+}
+
+.status-badge.is-alumni {
+  background-color: rgba(255, 255, 255, 0.08);
+  color: #b5b5b5;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.sponsor-since {
+  display: block;
+  color: #9e9e9e;
+  font-size: 11px;
+  margin-top: 6px;
+}
+
+.sponsor-quote {
+  margin-top: 8px;
+  color: #c8c8c8;
+  font-size: 12px;
+  line-height: 1.45;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* ── Empty & Error States ────────────────────────────── */
+.sponsor-empty-state,
+.load-error-box {
+  background-color: #27292a;
+  border: 1px dashed #3e4144;
+  border-radius: 20px;
+  padding: 40px 24px;
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.sponsor-empty-state i {
+  font-size: 28px;
+  color: #ec6090;
+  margin-bottom: 10px;
+}
+
+.sponsor-empty-state p,
+.load-error-box p {
+  color: #b5b5b5;
+  margin: 8px 0 0;
+}
+
+.load-error-box h4 {
+  color: #fff;
+  margin-bottom: 6px;
+}
+
+.retry-btn {
+  margin-top: 16px;
+  background-color: #ec6090;
+  color: #fff;
+  border: none;
+  border-radius: 25px;
+  padding: 10px 24px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.retry-btn:hover {
+  background-color: #fff;
+  color: #ec6090;
+}
+
+/* ── Native Spotlight Dialog ─────────────────────────── */
+dialog.sponsor-modal {
+  border: none;
+  padding: 0;
+  background: transparent;
+  color: #fff;
+  max-width: min(500px, calc(100vw - 32px));
+  width: 100%;
+  margin: auto;
+}
+
+dialog.sponsor-modal:modal {
+  overscroll-behavior: contain;
+}
+
+dialog.sponsor-modal::backdrop {
+  background-color: rgba(12, 13, 15, 0.78);
+  backdrop-filter: blur(4px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+.sponsor-modal-card {
+  position: relative;
+  background-color: #1f2122;
+  border: 1px solid #353839;
+  border-radius: 23px;
+  padding: 28px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+}
+
+.sponsor-modal-close-form {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+}
+
+.sponsor-modal-close {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid #3a3d40;
+  background-color: #27292a;
+  color: #ccc;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sponsor-modal-close:hover {
+  background-color: #ec6090;
+  border-color: #ec6090;
+  color: #fff;
+}
+
+.sponsor-modal-header {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding-right: 36px;
+}
+
+.sponsor-modal-header img {
+  width: 88px;
+  height: 88px;
+  border-radius: 20px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.sponsor-modal-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+
+.sponsor-modal-identity h1 {
+  font-size: 20px;
+  font-weight: 700;
+  color: #fff;
+  margin: 0;
+}
+
+.sponsor-modal-handle {
+  color: #8f9396;
+  font-size: 13px;
+  margin: 4px 0 0;
+}
+
+.sponsor-modal-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.modal-meta-chip {
+  font-size: 12px;
+  color: #c8c8c8;
+  background-color: #27292a;
+  padding: 5px 12px;
+  border-radius: 14px;
+}
+
+.sponsor-modal-message {
+  margin: 18px 0;
+  padding: 14px 16px;
+  background-color: #27292a;
+  border-left: 3px solid #ec6090;
+  border-radius: 10px;
+  color: #e0e0e0;
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.sponsor-modal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.modal-primary-btn,
+.modal-secondary-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: 23px;
+  padding: 10px 18px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.modal-primary-btn {
+  background-color: #ec6090;
+  color: #fff;
+  border: 1px solid #ec6090;
+}
+
+.modal-primary-btn:hover {
+  background-color: #fff;
+  color: #ec6090;
+}
+
+.modal-secondary-btn {
+  background-color: #27292a;
+  color: #fff;
+  border: 1px solid #3e4144;
+}
+
+.modal-secondary-btn:hover {
+  border-color: #ec6090;
+  color: #ec6090;
+}
