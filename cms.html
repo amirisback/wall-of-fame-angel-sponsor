@@ -732,6 +732,7 @@
       </div>
       <div class="cms-actions">
         <button class="btn btn-outline" onclick="previewJSON()">👁 Preview JSON</button>
+        <button class="btn btn-outline" onclick="downloadJSON()">⬇ Download JSON</button>
         <button class="btn btn-success" id="btn-save" onclick="saveJSON()">💾 Save content.json</button>
       </div>
     </div>
@@ -949,6 +950,7 @@
       </div>
       <div class="modal-footer">
         <button class="btn btn-outline" onclick="copyJSON()">📋 Copy to Clipboard</button>
+        <button class="btn btn-outline" onclick="downloadJSON()">⬇ Download JSON</button>
         <button class="btn btn-success" onclick="saveJSON(); closeModal();">💾 Save</button>
       </div>
     </div>
@@ -1315,6 +1317,24 @@
       navigator.clipboard.writeText(getJSONString()).then(() => {
         showToast('Copied to clipboard!');
       });
+    }
+
+    function downloadJSON() {
+      try {
+        const filename = activeTarget === 'content' ? 'content.json' : `${activeTarget}.json`;
+        const blob = new Blob([getJSONString() + '\n'], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        showToast(`✓ Downloaded ${filename}`);
+      } catch (err) {
+        showToast('✕ Download failed: ' + err.message, true);
+      }
     }
 
     async function saveJSON() {
