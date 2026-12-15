@@ -38,6 +38,11 @@ node server.js
           <img aling="center" src="https://avatars.githubusercontent.com/u/38690682?v=4" width="100px;" alt=""/>
         </a>
       </td>
+      <td align="center">
+        <a align="center" href="https://github.com/dankezo">
+          <img aling="center" src="https://avatars.githubusercontent.com/u/196820661?v=4" width="100px;" alt=""/>
+        </a>
+      </td>
     </tr>
     <tr>
       <td align="center">
@@ -68,6 +73,11 @@ node server.js
       <td align="center">
         <a align="center" href="https://github.com/donnysashari">
           <span align="center">Donny Sabri Ashari</span>
+        </a>
+      </td>
+      <td align="center">
+        <a align="center" href="https://github.com/dankezo">
+          <span align="center">Danny</span>
         </a>
       </td>
     </tr>
