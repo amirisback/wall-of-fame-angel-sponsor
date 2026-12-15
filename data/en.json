@@ -1,0 +1,25 @@
+{
+  "site": {
+    "title": "Wall of Fame Angel Sponsor (amirisback)"
+  },
+  "banner": {
+    "subtitle": "Welcome To Wall Of Fame",
+    "title": "Let's Become Our <em>Angel Sponsor</em> Here",
+    "buttonText": "Sponsor Now"
+  },
+  "sponsors": {
+    "sectionTitle": "Latest <em>Angel Sponsor</em> Right Now",
+    "ctaButtonText": "Visit Amir's Github Profile"
+  },
+  "footer": {
+    "copyright": "Copyright © 2026 <a href=\"https://github.com/amirisback\">Muhammad Faisal Amir</a> All rights reserved."
+  },
+  "seo": {
+    "description": "Wall of Fame honoring the Angel Sponsors supporting Muhammad Faisal Amir (amirisback) open-source projects."
+  },
+  "language": {
+    "label": "Language",
+    "id": "ID",
+    "en": "EN"
+  }
+}
